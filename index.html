@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Festus · YouTube & Twitch Growth</title>
+<meta name="description" content="Festus helps YouTube and Twitch creators grow with SEO, promotion, channel management, editing, branding and monetization. Real growth, no bots.">
+<meta property="og:title" content="Festus · YouTube & Twitch Growth">
+<meta property="og:description" content="Real growth for serious creators. Book a free channel audit.">
+<meta name="theme-color" content="#07080b">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/*
+VOICE: confident creator-studio, energetic but clean
+IDEA: a live broadcast control room — stage, on-air badges, monitors
+PICTURE: video "stage" hero with floating live cards
+COLOUR/TYPE: near-black + signal lime + electric blue; Unbounded + Plus Jakarta Sans
+LAYOUT: floating pill nav, bento grids, interactive service switcher, carousels
+*/
+:root{
+  --bg:#07080b;--s1:#0e1016;--s2:#151821;--s3:#1c2030;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+  --text:#f4f5f7;--soft:#a3a9b6;--mute:#7b8190;
+  --lime:#c8ff3e;--lime-ink:#0b0c10;--blue:#4d7cff;--violet:#9b6bff;--red:#ff4545;
+  --acc:var(--lime);--acc-text:var(--lime);
+  --r:22px;--shadow:0 30px 80px -30px rgba(0,0,0,.7);
+  --d:"Unbounded",system-ui,sans-serif;--b:"Plus Jakarta Sans",system-ui,sans-serif;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f4f4ef;--s1:#ffffff;--s2:#eeeee8;--s3:#e4e4dc;--line:rgba(10,12,16,.09);--line2:rgba(10,12,16,.16);
+  --text:#0b0c10;--soft:#4a4f5a;--mute:#6b707b;--acc-text:#4f7a00;
+  --shadow:0 30px 70px -36px rgba(20,24,40,.35);color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--d);margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;font-weight:700}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+::selection{background:var(--lime);color:var(--lime-ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(18px,4vw)}
+.sec{padding:clamp(70px,10vw,130px) 0}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--acc-text)}
+.kick::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.h2{font-size:clamp(30px,4.6vw,54px);margin-top:14px}
+.lead{color:var(--soft);font-size:clamp(16px,1.5vw,18.5px);max-width:58ch;margin-top:16px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:15px;padding:15px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,box-shadow .25s}
+.btn svg{width:16px;height:16px;transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+.btn-l{background:var(--lime);color:var(--lime-ink);box-shadow:0 10px 30px -10px rgba(200,255,62,.55)}
+.btn-l:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(200,255,62,.7)}
+.btn-g{background:rgba(255,255,255,.06);border-color:var(--line2);color:var(--text);backdrop-filter:blur(8px)}
+.btn-g:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+:root[data-theme="light"] .btn-g{background:rgba(10,12,16,.04)}
+.btn-sm{padding:11px 18px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* Progress bar */
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--lime),var(--blue));z-index:100}
+
+/* Nav */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:60;pointer-events:none}
+.bar{pointer-events:auto;max-width:1180px;margin:0 auto;width:calc(100% - 28px);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 9px 9px 18px;border-radius:999px;background:rgba(14,16,22,.62);border:1px solid var(--line2);backdrop-filter:blur(18px) saturate(1.4);transition:background .3s,box-shadow .3s}
+:root[data-theme="light"] .bar{background:rgba(255,255,255,.72)}
+.nav.scrolled .bar{box-shadow:0 18px 50px -20px rgba(0,0,0,.6)}
+.logo{display:flex;align-items:center;gap:10px;font:700 17px var(--d);letter-spacing:-.01em}
+.logo i{width:34px;height:34px;border-radius:11px;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;font-style:normal;font-size:16px;font-weight:800}
+.links{display:flex;align-items:center;gap:4px}
+.links a{font-size:14.5px;font-weight:600;color:var(--soft);padding:9px 15px;border-radius:999px;transition:color .2s,background .2s}
+.links a:hover{color:var(--text)}
+.links a.on{color:var(--text);background:rgba(255,255,255,.08)}
+:root[data-theme="light"] .links a.on{background:rgba(10,12,16,.06)}
+.side{display:flex;align-items:center;gap:8px}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text);transition:background .2s}
+.ib:hover{background:rgba(255,255,255,.08)}
+.ib svg{width:17px;height:17px}
+.burger{display:none}
+.sheet{display:none}
+@media (max-width:920px){
+  .links,.side .btn{display:none}
+  .burger{display:grid}
+  .sheet{display:block;position:fixed;inset:0;z-index:70;background:rgba(5,6,8,.6);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.3s}
+  .sheet.open{opacity:1;visibility:visible}
+  .sheet nav{position:absolute;left:12px;right:12px;bottom:12px;background:var(--s1);border:1px solid var(--line2);border-radius:28px;padding:18px;transform:translateY(30px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .sheet.open nav{transform:none}
+  .sheet a.l{display:flex;justify-content:space-between;align-items:center;font:700 24px var(--d);padding:14px 8px;border-bottom:1px solid var(--line)}
+  .sheet a.l::after{content:"↗";color:var(--acc-text);font-size:18px}
+  .sheet .btn{width:100%;margin-top:16px}
+}
+.view[hidden]{display:none}
+
+/* Hero */
+.hero{padding:86px 12px 0}
+.stage{position:relative;border-radius:34px;overflow:hidden;min-height:min(880px,calc(100svh - 98px));display:flex;align-items:flex-end;isolation:isolate;background:#05060a}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04)}
+.stage::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,6,10,.94) 0%,rgba(5,6,10,.72) 45%,rgba(5,6,10,.25) 100%),linear-gradient(0deg,rgba(5,6,10,.9),transparent 45%)}
+.stage .wrap{width:100%;padding-top:clamp(70px,9vw,120px);padding-bottom:clamp(36px,5vw,56px);color:#f4f5f7}
+.onair{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:600;backdrop-filter:blur(8px)}
+.onair b{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;font:700 10.5px var(--d);padding:4px 8px;border-radius:999px;letter-spacing:.06em}
+.onair b::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero h1{font-size:clamp(40px,7.2vw,96px);margin-top:24px;max-width:13ch;font-weight:800}
+.rot{display:inline-block;color:var(--lime);position:relative}
+.rot span{display:inline-block;animation:wordIn .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes wordIn{from{opacity:0;transform:translateY(40%) rotateX(-60deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.hero .tag{font:600 clamp(18px,2vw,22px) var(--d);margin-top:20px;color:#fff}
+.hero .lede{color:rgba(244,245,247,.75);max-width:46ch;margin-top:12px;font-size:clamp(16px,1.5vw,18px)}
+.hero .btn-g{color:#f4f5f7;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
+.hstats{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(40px,6vw,70px)}
+.hstat{padding:14px 20px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px)}
+.hstat b{display:block;font:700 26px var(--d)}
+.hstat b em{font-style:normal;color:var(--lime)}
+.hstat span{font-size:13px;color:rgba(244,245,247,.7)}
+.float{position:absolute;right:clamp(20px,4vw,60px);z-index:1;padding:16px 18px;border-radius:20px;background:rgba(14,16,22,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);color:#f4f5f7;box-shadow:0 20px 50px -20px rgba(0,0,0,.8);animation:bob 6s ease-in-out infinite}
+.float small{display:block;font-size:11.5px;color:rgba(244,245,247,.6);font-weight:600}
+.f1{top:16%;width:250px}
+.f2{top:44%;right:clamp(120px,14vw,220px);animation-delay:-2s;width:220px}
+.f3{top:70%;animation-delay:-4s}
+.f1 .big{font:700 30px var(--d);display:flex;align-items:baseline;gap:8px}
+.f1 .big i{font:700 12px var(--b);font-style:normal;color:var(--lime)}
+.f1 svg{width:100%;height:46px;margin-top:6px}
+.f2 .who{display:flex;align-items:center;gap:10px;margin-top:6px}
+.f2 .dot{width:10px;height:10px;border-radius:50%;background:#5cff8a;box-shadow:0 0 0 4px rgba(92,255,138,.2)}
+.f2 b{font:700 22px var(--d)}
+.f3{display:flex;align-items:center;gap:12px}
+.f3 .ok{width:38px;height:38px;border-radius:12px;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;font-weight:800}
+.f3 b{display:block;font-size:15px}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@media (max-width:1060px){.float{display:none}}
+
+/* Marquee band */
+.band{background:var(--lime);color:var(--lime-ink);transform:rotate(-1.6deg);margin:46px -20px 0;padding:18px 0;overflow:hidden;box-shadow:0 20px 50px -20px rgba(200,255,62,.4)}
+.mq{display:flex;width:max-content;animation:mq 30s linear infinite}
+.mq span{font:800 clamp(22px,3vw,36px) var(--d);padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:26px;letter-spacing:-.02em}
+.mq span::after{content:"";width:16px;height:16px;background:var(--lime-ink);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Bento results */
+.bento{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:16px;margin-top:48px}
+.tile{position:relative;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:28px;overflow:hidden;--mx:50%;--my:50%}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(200,255,62,.09),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.tile:hover::before{opacity:1}
+.tile .n{font:800 clamp(40px,5vw,64px) var(--d);letter-spacing:-.04em;line-height:1}
+.tile p{color:var(--soft);margin-top:10px;font-size:15px;max-width:28ch}
+.tile.big{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 30%,var(--s1)),var(--s1) 70%)}
+.tile.big .n{font-size:clamp(56px,7vw,104px);color:var(--text)}
+.tile.big svg{width:100%;height:auto;margin-top:24px}
+.tile.lime{background:var(--lime);color:var(--lime-ink);border-color:transparent}
+.tile.lime p{color:rgba(11,12,16,.72)}
+.tile .bars{display:flex;align-items:end;gap:6px;height:56px;margin-top:20px}
+.tile .bars i{flex:1;background:color-mix(in srgb,var(--text) 14%,transparent);border-radius:6px 6px 2px 2px;height:var(--h);transform-origin:bottom;transform:scaleY(.1);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.tile .bars i:last-child{background:var(--lime)}
+.tile.in .bars i{transform:none}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media (max-width:900px){.bento{grid-template-columns:1fr 1fr}.tile.big{grid-column:1/-1;grid-row:auto}}
+@media (max-width:520px){.bento{grid-template-columns:1fr}}
+
+/* Service switcher */
+.switch{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px;margin-top:48px;align-items:stretch}
+@media (max-width:900px){.switch{grid-template-columns:1fr}}
+.slist{display:grid;gap:8px;align-content:start}
+.sbtn{position:relative;text-align:left;width:100%;display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:12px;padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--s1);cursor:pointer;overflow:hidden;transition:border-color .25s,background .25s}
+.sbtn .no{font:700 13px var(--d);color:var(--mute)}
+.sbtn b{font:600 clamp(15px,1.5vw,17.5px) var(--d)}
+.sbtn svg{width:18px;height:18px;color:var(--mute);transition:transform .3s,color .3s}
+.sbtn .pb{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--lime)}
+.sbtn[aria-selected="true"]{border-color:var(--line2);background:var(--s2)}
+.sbtn[aria-selected="true"] .no,.sbtn[aria-selected="true"] svg{color:var(--acc-text)}
+.sbtn[aria-selected="true"] svg{transform:rotate(-45deg)}
+.sbtn[aria-selected="true"] .pb{animation:pb var(--dur,7s) linear forwards}
+@keyframes pb{to{width:100%}}
+.spanel{position:relative;border-radius:28px;overflow:hidden;min-height:480px;border:1px solid var(--line2);isolation:isolate;display:flex;align-items:flex-end;background:#05060a}
+.spanel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55}
+.spanel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(5,6,10,.97) 25%,rgba(5,6,10,.55) 70%,rgba(5,6,10,.3))}
+.spin{padding:clamp(24px,3.4vw,40px);color:#f4f5f7;width:100%}
+.spin .ic{width:56px;height:56px;border-radius:18px;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center}
+.spin .ic svg{width:26px;height:26px}
+.spin h3{font-size:clamp(24px,2.8vw,34px);margin-top:20px}
+.spin p{color:rgba(244,245,247,.75);margin-top:10px;max-width:52ch}
+.spin ul{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+@media (max-width:560px){.spin ul{grid-template-columns:1fr}}
+.spin li{display:flex;gap:10px;font-size:15px;color:rgba(244,245,247,.88)}
+.spin li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:6px;background:rgba(200,255,62,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8ff3e' stroke-width='3'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+.spin .fade{animation:fadeUp .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Stream band */
+.stream{position:relative;margin:0 12px;border-radius:34px;overflow:hidden;isolation:isolate;min-height:560px;display:flex;align-items:center;background:#05060a}
+.stream video{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;z-index:-2}
+.stream::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,6,10,.15),rgba(5,6,10,.85) 55%,rgba(5,6,10,.95))}
+.stream .wrap{display:flex;justify-content:flex-end;width:100%;color:#f4f5f7;padding-block:60px}
+.stream .box{max-width:520px}
+.stream h2{font-size:clamp(30px,4.2vw,50px)}
+.pts{display:grid;gap:14px;margin-top:28px}
+.pt{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px)}
+.pt i{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(155,107,255,.2);color:#c4a8ff;font:700 13px var(--d);font-style:normal}
+.pt b{display:block}.pt span{font-size:14.5px;color:rgba(244,245,247,.7)}
+
+/* Carousel */
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 20px;margin-top:44px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.cc{flex:0 0 min(420px,84%);scroll-snap-align:start;background:var(--s1);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.cc:hover{transform:translateY(-6px);border-color:var(--line2)}
+.cc .im{aspect-ratio:16/10;overflow:hidden;background:var(--s2)}
+.cc .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.cc:hover .im img{transform:scale(1.05)}
+.cc .bd{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--soft)}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.cc h3{font-size:22px}
+.cc .k{display:flex;gap:22px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.cc .k b{display:block;font:700 24px var(--d);color:var(--acc-text)}
+.cc .k span{font-size:13px;color:var(--mute)}
+.arrows{display:flex;gap:8px}
+
+/* Testimonials */
+.tq{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;margin-top:48px}
+@media (max-width:860px){.tq{grid-template-columns:1fr}}
+.q{position:relative;border-radius:28px;padding:clamp(26px,3vw,40px);background:var(--s1);border:1px solid var(--line);display:flex;flex-direction:column;gap:24px;overflow:hidden}
+.q::before{content:"\201C";position:absolute;right:20px;top:-30px;font:800 200px/1 var(--d);color:color-mix(in srgb,var(--text) 6%,transparent)}
+.q.hl{background:var(--lime);color:var(--lime-ink);border-color:transparent}
+.q.hl::before{color:rgba(11,12,16,.08)}
+.q .st{color:#ffb547;letter-spacing:3px}.q.hl .st{color:var(--lime-ink)}
+.q blockquote{margin:0;font:600 clamp(20px,2.2vw,27px)/1.35 var(--d);letter-spacing:-.01em;position:relative}
+.q .who{display:flex;align-items:center;gap:14px;margin-top:auto}
+.q .who img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid currentColor}
+.q .who b{display:block}
+.q .who a{font-size:14px;opacity:.75}.q .who a:hover{opacity:1;text-decoration:underline}
+
+/* Logos */
+.logos{margin-top:40px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lr{display:flex;gap:22px;width:max-content;animation:mq 50s linear infinite;padding:10px 0}
+.lr.rev{animation-direction:reverse;animation-duration:58s}
+.logos:hover .lr{animation-play-state:paused}
+.lg{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;background:var(--s1);border:1px solid var(--line);white-space:nowrap;transition:border-color .3s,transform .3s}
+.lg:hover{border-color:var(--lime);transform:translateY(-3px)}
+.lg img{width:52px;height:52px;border-radius:50%;object-fit:cover;filter:grayscale(.6);transition:filter .3s}
+.lg:hover img{filter:none}
+.lg span{font-weight:700;font-size:14.5px}
+.lg.only{padding:8px}
+
+/* Process */
+.proc{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.proc .ln{position:absolute;top:27px;left:28px;right:28px;height:2px;background:var(--line2);overflow:hidden}
+.proc .ln i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--lime),var(--blue));transform-origin:left;transform:scaleX(var(--p,0))}
+.ps{position:relative}
+.ps .dot{width:56px;height:56px;border-radius:50%;background:var(--bg);border:2px solid var(--line2);display:grid;place-items:center;font:700 15px var(--d);transition:background .4s,border-color .4s,color .4s}
+.ps.lit .dot{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.ps h3{font-size:20px;margin-top:22px}
+.ps p{color:var(--soft);font-size:15px;margin-top:8px}
+@media (max-width:860px){.proc{grid-template-columns:1fr;gap:28px}.proc .ln{top:28px;bottom:28px;left:27px;right:auto;width:2px;height:auto}.proc .ln i{transform-origin:top;transform:scaleY(var(--p,0))}.ps{padding-left:80px;min-height:56px}.ps .dot{position:absolute;left:0;top:0}.ps h3{margin-top:12px}}
+
+/* CTA */
+.cta{position:relative;margin:0 12px;border-radius:34px;overflow:hidden;background:radial-gradient(600px 300px at 80% 20%,rgba(77,124,255,.35),transparent 60%),radial-gradient(500px 300px at 10% 90%,rgba(200,255,62,.22),transparent 60%),var(--s1);border:1px solid var(--line);text-align:center;padding:clamp(70px,10vw,130px) 20px}
+.cta h2{font-size:clamp(34px,6vw,80px);max-width:14ch;margin:0 auto;font-weight:800}
+.cta p{color:var(--soft);margin-top:18px;font-size:18px}
+.cta .row{justify-content:center}
+
+/* Page head */
+.ph{padding:clamp(130px,16vw,190px) 0 clamp(30px,4vw,50px)}
+.ph h1{font-size:clamp(40px,7vw,90px);font-weight:800;margin-top:18px;max-width:16ch}
+.ph .lead{font-size:clamp(17px,1.7vw,20px)}
+
+/* Services page */
+.jump{display:flex;gap:10px;overflow-x:auto;margin-top:30px;padding-bottom:6px;scrollbar-width:none}
+.jump a{flex:none;font-size:14px;font-weight:700;padding:10px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--s1);transition:border-color .2s}
+.jump a:hover{border-color:var(--lime)}
+.vstrip{position:relative;height:clamp(200px,28vw,340px);border-radius:28px;overflow:hidden;margin-top:40px;background:#05060a}
+.vstrip video{width:100%;height:100%;object-fit:cover;opacity:.8}
+.vstrip::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 60%)}
+.svx{display:grid;grid-template-columns:120px 1fr 1fr;gap:clamp(20px,4vw,48px);padding:clamp(44px,6vw,72px) 0;border-top:1px solid var(--line);align-items:start}
+.svx .big{font:800 clamp(48px,6vw,84px)/1 var(--d);color:transparent;-webkit-text-stroke:1.5px var(--line2);position:sticky;top:110px}
+.svx h2{font-size:clamp(26px,3.2vw,40px)}
+.svx .sum{color:var(--soft);margin-top:14px;font-size:17px}
+.steps3{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.steps3 span{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--s1);border:1px solid var(--line)}
+.steps3 span i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:var(--lime-ink);font-size:11px}
+.incl{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:26px}
+.incl h4{font:700 13px var(--b);color:var(--mute);margin-bottom:14px}
+.incl ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.incl li{display:flex;gap:12px;font-weight:500}
+.incl li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:8px;display:grid;place-items:center;background:rgba(200,255,62,.15);color:var(--acc-text);font-size:12px;font-weight:800}
+@media (max-width:900px){.svx{grid-template-columns:1fr}.svx .big{position:static;font-size:56px}}
+.flow5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:44px;counter-reset:f}
+.flow5 div{counter-increment:f;padding:24px 20px;border-radius:22px;background:var(--s1);border:1px solid var(--line);transition:background .3s,color .3s,transform .3s}
+.flow5 div:hover{background:var(--lime);color:var(--lime-ink);transform:translateY(-4px)}
+.flow5 div::before{content:"0" counter(f);display:block;font:700 13px var(--d);opacity:.6;margin-bottom:28px}
+.flow5 b{font:700 19px var(--d)}
+@media (max-width:860px){.flow5{grid-template-columns:1fr 1fr}}
+
+/* Work page */
+.case{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,56px);padding:clamp(44px,6vw,72px) 0;border-top:1px solid var(--line);align-items:center}
+.case:nth-child(even) .cmedia{order:-1}
+@media (max-width:900px){.case{grid-template-columns:1fr}.case:nth-child(even) .cmedia{order:0}}
+.case h2{font-size:clamp(28px,3.6vw,44px);margin-top:12px}
+.case .svc{font-size:13.5px;font-weight:700;color:var(--acc-text)}
+.case p.d{color:var(--soft);margin-top:14px;font-size:17px}
+.kpis{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.kpis div{padding:16px 20px;border-radius:18px;background:var(--s1);border:1px solid var(--line)}
+.kpis b{display:block;font:800 clamp(26px,3vw,34px) var(--d)}
+.kpis span{font-size:13px;color:var(--mute)}
+.gal{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:18px;border:1px solid var(--line);cursor:zoom-in;background:var(--s2);transition:transform .4s}
+.gal img:hover{transform:scale(1.02)}
+.gal.one{grid-template-columns:1fr}
+.gal.three img:first-child{grid-column:1/-1}
+.cap{font-size:13.5px;color:var(--mute);margin-top:12px}
+.chats{columns:2;column-gap:18px;margin-top:44px}
+@media (max-width:760px){.chats{columns:1}}
+.chat{break-inside:avoid;margin:0 0 18px;background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:12px}
+.chat img{border-radius:14px;cursor:zoom-in;width:100%}
+.chat figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;padding:12px 6px 4px}
+.chat figcaption a{color:var(--acc-text);font-weight:700}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(3,4,6,.9);display:grid;place-items:center;padding:20px;cursor:zoom-out;backdrop-filter:blur(6px)}
+.lb[hidden]{display:none}
+.lb img{max-height:90vh;width:auto;border-radius:14px}
+
+/* About */
+.ab{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:start}
+@media (max-width:900px){.ab{grid-template-columns:1fr}}
+.photo{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(160deg,var(--lime),var(--blue))}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;mix-blend-mode:normal}
+.photo .badge{position:absolute;right:16px;bottom:16px;width:116px;height:116px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.photo .badge svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);animation:spin 18s linear infinite}
+.photo .badge b{font:800 26px var(--d);color:var(--acc-text)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo .loc{position:absolute;left:16px;bottom:16px;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(7,8,11,.75);color:#fff;backdrop-filter:blur(8px)}
+.story p{color:var(--soft);font-size:18px;margin-top:18px}
+.story p:first-child{margin-top:0}
+.story blockquote{margin:28px 0 0;font:700 clamp(22px,2.6vw,30px)/1.25 var(--d);letter-spacing:-.02em}
+.story blockquote span{background:linear-gradient(transparent 62%,rgba(200,255,62,.45) 62%)}
+:root[data-theme="light"] .story blockquote span{background:linear-gradient(transparent 62%,rgba(200,255,62,.8) 62%)}
+.sig{font:700 24px var(--d);margin-top:28px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+@media (max-width:860px){.duo,.tri{grid-template-columns:1fr}}
+.card{position:relative;background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:28px;overflow:hidden;--mx:50%;--my:50%}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx) var(--my),rgba(200,255,62,.08),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card .ci{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(200,255,62,.13);color:var(--acc-text);margin-bottom:18px}
+.card .ci svg{width:22px;height:22px}
+.card h3{font-size:20px}.card p{color:var(--soft);margin-top:8px;font-size:15.5px}
+.faq{max-width:880px;margin:44px auto 0;display:grid;gap:10px}
+.faq details{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:0 22px;transition:border-color .2s}
+.faq details[open]{border-color:var(--line2)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font:600 clamp(15.5px,1.8vw,18px) var(--d)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--s3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c8ff3e' stroke-width='2.5'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--soft);padding-bottom:20px;margin-top:-4px}
+
+/* Contact */
+.ct{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(30px,5vw,70px);align-items:start}
+@media (max-width:900px){.ct{grid-template-columns:1fr}}
+.reach{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:34px}
+@media (max-width:520px){.reach{grid-template-columns:1fr}}
+.rc{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:22px;background:var(--s1);border:1px solid var(--line);transition:border-color .25s,transform .25s}
+a.rc:hover{border-color:var(--lime);transform:translateY(-3px)}
+.rc .ci{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(200,255,62,.13);color:var(--acc-text)}
+.rc .ci svg{width:20px;height:20px}
+.rc small{display:block;font-size:12.5px;color:var(--mute);font-weight:600}
+.rc b{font-weight:700;word-break:break-word}
+.rc .cp{align-self:flex-start;font-size:13px;font-weight:700;color:var(--acc-text);background:none;border:0;padding:0;cursor:pointer}
+form{background:var(--s1);border:1px solid var(--line2);border-radius:30px;padding:clamp(22px,3.5vw,38px);display:grid;gap:16px;box-shadow:var(--shadow)}
+form h3{font-size:22px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.f2{grid-template-columns:1fr}}
+label{display:grid;gap:8px;font-size:13.5px;font-weight:700;color:var(--soft)}
+input,select,textarea{width:100%;font:16px var(--b);color:var(--text);background:var(--bg);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 4px rgba(200,255,62,.15)}
+textarea{min-height:120px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:block;cursor:pointer;position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;left:0;top:0;padding:0}
+.chips span{display:inline-block;font-size:13.5px;font-weight:600;color:var(--text);padding:9px 14px;border-radius:999px;border:1px solid var(--line2);transition:.2s}
+.chips input:checked+span{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.chips input:focus-visible+span{outline:2px solid var(--lime);outline-offset:2px}
+.msg{font-size:14.5px;font-weight:600;padding:13px 15px;border-radius:14px;border:1px solid var(--lime);background:rgba(200,255,62,.08)}
+.msg.err{border-color:#ff6b6b;background:rgba(255,107,107,.08)}
+.msg a{color:var(--acc-text);text-decoration:underline}
+.msg[hidden]{display:none}
+
+/* Footer */
+footer{padding:80px 0 120px;border-top:1px solid var(--line);margin-top:clamp(70px,10vw,120px);overflow:hidden}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+@media (max-width:760px){.fgrid{grid-template-columns:1fr}}
+.fgrid p{color:var(--soft);margin-top:14px;max-width:38ch}
+.fgrid h4{font:700 13px var(--b);color:var(--mute);margin-bottom:14px}
+.fgrid ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.fgrid ul a,.fgrid ul span{font-weight:600}
+.fgrid ul a:hover{color:var(--acc-text)}
+.word{font:800 clamp(80px,22vw,320px)/.8 var(--d);letter-spacing:-.06em;margin-top:60px;color:transparent;-webkit-text-stroke:1.5px var(--line2);white-space:nowrap;text-align:center;user-select:none}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13.5px;color:var(--mute);margin-top:30px}
+
+.wa{position:fixed;right:18px;bottom:18px;z-index:55;display:flex;align-items:center;gap:10px;padding:13px 18px 13px 14px;border-radius:999px;background:#22c55e;color:#04210f;font-weight:800;font-size:14px;box-shadow:0 14px 34px -10px rgba(34,197,94,.6);transition:transform .25s}
+.wa:hover{transform:translateY(-3px)}
+.wa svg{width:22px;height:22px}
+@media (max-width:600px){.wa span{display:none}.wa{padding:14px}}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--dl,0s)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}.tile .bars i{transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+
+<header class="nav" id="nav">
+  <div class="bar">
+    <a class="logo" href="#home" aria-label="Festus home"><i>F</i>Festus</a>
+    <nav class="links" aria-label="Main">
+      <a href="#home" data-p="home">Home</a>
+      <a href="#services" data-p="services">Services</a>
+      <a href="#work" data-p="work">Work</a>
+      <a href="#about" data-p="about">About</a>
+      <a href="#contact" data-p="contact">Contact</a>
+    </nav>
+    <div class="side">
+      <button class="ib" id="themeBtn" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a class="btn btn-l btn-sm" href="#contact">Free audit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="ib burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a class="l" href="#home">Home</a><a class="l" href="#services">Services</a><a class="l" href="#work">Work</a><a class="l" href="#about">About</a><a class="l" href="#contact">Contact</a>
+    <a class="btn btn-l" href="#contact">Book a free audit</a>
+  </nav>
+</div>
+
+<main>
+<!-- ======================= HOME ======================= -->
+<div class="view" data-view="home">
+  <section class="hero">
+    <div class="stage">
+      <video autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+      <div class="float f1" aria-hidden="true"><small>Subscribers · 90 days</small><div class="big">+140% <i>▲ avg</i></div>
+        <svg viewBox="0 0 220 46" fill="none"><defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c8ff3e" stop-opacity=".4"/><stop offset="1" stop-color="#c8ff3e" stop-opacity="0"/></linearGradient></defs><path d="M0 40 L30 38 L55 36 L80 33 L105 30 L130 24 L155 18 L180 11 L220 3 L220 46 L0 46Z" fill="url(#g1)"/><path d="M0 40 L30 38 L55 36 L80 33 L105 30 L130 24 L155 18 L180 11 L220 3" stroke="#c8ff3e" stroke-width="2.5"/></svg></div>
+      <div class="float f2" aria-hidden="true"><small>Example stream</small><div class="who"><span class="dot"></span><b id="live">1,284</b><span style="font-size:13px;opacity:.7">watching</span></div></div>
+      <div class="float f3" aria-hidden="true"><span class="ok">✓</span><span><b>Monetized</b><small>YouTube Partner Program</small></span></div>
+      <div class="wrap">
+        <span class="onair"><b>LIVE</b>YouTube &amp; Twitch growth</span>
+        <h1>Turn views into <span class="rot" id="rot"><span>revenue.</span></span></h1>
+        <p class="tag">Stop guessing. Start growing.</p>
+        <p class="lede">Full-service YouTube &amp; Twitch growth for serious creators. Real people, real watch time, no bots.</p>
+        <div class="row">
+          <a class="btn btn-l" href="#contact">Book a free audit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-g" href="#work">View my work</a>
+        </div>
+        <div class="hstats">
+          <div class="hstat"><b>5+</b><span>Years of experience</span></div>
+          <div class="hstat"><b>5<em>★</em></b><span>Client rating</span></div>
+          <div class="hstat"><b>1hr</b><span>Response time</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-label="Services and work"><div class="mq" id="mq"></div></div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="kick">Results</span><h2 class="h2">Numbers that move.</h2></div>
+        <p class="lead" style="max-width:40ch">What creators usually see once the plan is running.</p>
+      </div>
+      <div class="bento">
+        <div class="tile big rv"><div><div class="n" data-count="140" data-pre="+" data-suf="%">+140%</div><p>Average subscriber growth in 90 days</p></div>
+          <svg viewBox="0 0 400 140" fill="none" aria-hidden="true"><defs><linearGradient id="g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4d7cff" stop-opacity=".5"/><stop offset="1" stop-color="#4d7cff" stop-opacity="0"/></linearGradient></defs><path d="M0 128 C60 124 90 120 130 110 S200 90 240 70 S320 30 400 8 L400 140 L0 140Z" fill="url(#g2)"/><path d="M0 128 C60 124 90 120 130 110 S200 90 240 70 S320 30 400 8" stroke="#c8ff3e" stroke-width="3"/><circle cx="400" cy="8" r="6" fill="#c8ff3e"/></svg></div>
+        <div class="tile rv" style="--dl:.08s"><div class="n" data-count="65" data-pre="+" data-suf="%">+65%</div><p>Watch time increase after audit</p><div class="bars"><i style="--h:30%"></i><i style="--h:42%"></i><i style="--h:38%"></i><i style="--h:60%"></i><i style="--h:72%"></i><i style="--h:100%"></i></div></div>
+        <div class="tile lime rv" style="--dl:.16s"><div class="n" data-count="3.2" data-dec="1" data-suf="x">3.2x</div><p>CTR lift from thumbnail &amp; title rework</p></div>
+        <div class="tile rv" style="--dl:.24s;grid-column:span 2"><div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap"><div><div class="n" data-count="18">18</div><p>Channels monetized to date</p></div><a class="btn btn-g btn-sm" href="#work">See the work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+      </div>
+      <p class="note">Illustrative: real client data on request.</p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <span class="kick">Services</span>
+      <h2 class="h2">What I do</h2>
+      <div class="switch">
+        <div class="slist" role="tablist" aria-label="Services" id="slist"></div>
+        <div class="spanel" id="spanel">
+          <video autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/editing.mp4" type="video/mp4"></video>
+          <div class="spin" id="spin" role="tabpanel"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stream" id="streamBand">
+    <video autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/setup.mp4" type="video/mp4"></video>
+    <div class="wrap">
+      <div class="box rv">
+        <span class="kick" style="color:#c8ff3e">Built for streamers</span>
+        <h2 style="margin-top:14px">Made for creators who stream around real life.</h2>
+        <div class="pts">
+          <div class="pt"><i>01</i><div><b>A plan that fits your schedule</b><span>Even a few streams or uploads a week can grow.</span></div></div>
+          <div class="pt"><i>02</i><div><b>Real viewers in your niche</b><span>People who watch your kind of content, chat and come back.</span></div></div>
+          <div class="pt"><i>03</i><div><b>One person, full ownership</b><span>You talk to me directly. No hand-offs.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="kick">Work</span><h2 class="h2">Recent wins</h2></div>
+        <div class="arrows"><button class="ib" data-car="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><button class="ib" data-car="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      </div>
+      <div class="car" id="car" tabindex="0" aria-label="Case studies"></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <span class="kick">Testimonials</span>
+      <h2 class="h2">What clients say</h2>
+      <div class="tq">
+        <figure class="q hl rv" style="margin:0">
+          <span class="st">★★★★★</span>
+          <blockquote>"Aboluwodi gets the job done!"</blockquote>
+          <figcaption class="who"><img src="assets/testimonial-moonwalkerj5.jpg" alt="MoonWalkerJ5" loading="lazy"><div><b>MoonWalkerJ5</b><a href="https://www.youtube.com/@MoonWalkerJ5" target="_blank" rel="noopener">@MoonWalkerJ5</a></div></figcaption>
+        </figure>
+        <figure class="q rv" style="margin:0;--dl:.1s">
+          <span class="st">★★★★★</span>
+          <blockquote>"It's been a pleasure working with him, is very communicative and understanding, I hope to work with him again in the future."</blockquote>
+          <figcaption class="who"><img src="assets/testimonial-lfamilygamingdad.png" alt="L Family Gaming Dad" loading="lazy"><div><b>L Family Gaming Dad</b><a href="https://www.youtube.com/@lfamilygamingdad" target="_blank" rel="noopener">@lfamilygamingdad</a></div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-bottom:clamp(70px,10vw,120px)">
+    <div class="wrap"><span class="kick">Trusted by channels like</span></div>
+    <div class="logos" data-logos></div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <span class="kick">How it works</span>
+      <h2 class="h2">From link to growth in four steps.</h2>
+      <div class="proc" id="proc">
+        <div class="ln"><i></i></div>
+        <div class="ps"><div class="dot">01</div><h3>Audit first</h3><p>Find out exactly what's holding your channel back.</p></div>
+        <div class="ps"><div class="dot">02</div><h3>Plan together</h3><p>We agree on a clear roadmap and price before work starts.</p></div>
+        <div class="ps"><div class="dot">03</div><h3>Execute &amp; adjust</h3><p>Regular check-ins, and we adjust based on your data.</p></div>
+        <div class="ps"><div class="dot">04</div><h3>Report honestly</h3><p>Plain updates with your real numbers.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta rv">
+    <h2>Ready to grow with a plan?</h2>
+    <p>Start with a free channel audit, no obligation.</p>
+    <div class="row"><a class="btn btn-l" href="#contact">Book a free audit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-g" href="https://wa.me/2347088361880" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+  </section>
+</div>
+
+<!-- ======================= SERVICES ======================= -->
+<div class="view" data-view="services" hidden>
+  <section class="ph">
+    <div class="wrap">
+      <span class="kick">Services</span>
+      <h1>Everything your channel needs, in one place.</h1>
+      <p class="lead">Five services built to help your channel grow and earn. Pick one, or let me build a plan around all of them.</p>
+      <div class="jump" id="jump"></div>
+      <div class="vstrip"><video autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/editing.mp4" type="video/mp4"></video></div>
+    </div>
+  </section>
+  <section><div class="wrap" id="svcFull"></div></section>
+  <section class="sec">
+    <div class="wrap">
+      <span class="kick">Process</span>
+      <h2 class="h2">How a project runs</h2>
+      <div class="flow5"><div class="rv"><b>Discovery</b></div><div class="rv" style="--dl:.06s"><b>Audit</b></div><div class="rv" style="--dl:.12s"><b>Strategy</b></div><div class="rv" style="--dl:.18s"><b>Execution</b></div><div class="rv" style="--dl:.24s"><b>Reporting</b></div></div>
+    </div>
+  </section>
+  <section class="cta rv">
+    <h2>Not sure what you need?</h2>
+    <p>Start with a free audit and I'll recommend the right plan.</p>
+    <div class="row"><a class="btn btn-l" href="#contact">Book a free audit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </section>
+</div>
+
+<!-- ======================= WORK ======================= -->
+<div class="view" data-view="work" hidden>
+  <section class="ph">
+    <div class="wrap">
+      <span class="kick">Portfolio</span>
+      <h1>Work I've shipped.</h1>
+      <p class="lead">Real channels, real dashboards. Tap any screenshot to see it bigger.</p>
+      <p class="note">Case study figures are illustrative. Real client examples are available on request.</p>
+    </div>
+  </section>
+  <section><div class="wrap" id="cases"></div></section>
+  <section class="sec">
+    <div class="wrap">
+      <span class="kick">Proof</span>
+      <h2 class="h2">Real conversations, real results.</h2>
+      <p class="lead">Unedited Discord messages from clients I've worked with.</p>
+      <div class="chats" id="chats"></div>
+    </div>
+  </section>
+  <section style="padding-bottom:clamp(70px,10vw,120px)">
+    <div class="wrap"><span class="kick">Channels I've worked with</span></div>
+    <div class="logos" data-logos></div>
+  </section>
+  <section class="cta rv">
+    <h2>Want results like these?</h2>
+    <div class="row"><a class="btn btn-l" href="#contact">Book a free audit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </section>
+</div>
+
+<!-- ======================= ABOUT ======================= -->
+<div class="view" data-view="about" hidden>
+  <section class="ph">
+    <div class="wrap ab">
+      <div class="photo rv">
+        <img src="assets/festus.webp" alt="Festus" width="940" height="1127">
+        <span class="loc">Festus · Lagos, NG</span>
+        <span class="badge" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="circ" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><text font-family="Plus Jakarta Sans" font-weight="700" font-size="10.5" letter-spacing="2.2" fill="currentColor"><textPath href="#circ">REAL GROWTH · NO BOTS · 5+ YEARS ·</textPath></text></svg><b>F</b></span>
+      </div>
+      <div>
+        <span class="kick">About</span>
+        <h1 style="font-size:clamp(40px,6vw,76px);font-weight:800;margin:16px 0 30px">Hey, I'm Festus.</h1>
+        <div class="story">
+          <p>I help YouTube and Twitch creators build channel strategies that last. That means SEO, channel management and audits, video editing, monetization strategy and promotion across YouTube, Twitch, TikTok and social media. I've been doing this for over five years.</p>
+          <blockquote><span>I don't believe in shortcuts that put your channel at risk.</span></blockquote>
+          <p>Everything I do is built on real growth, real engagement and long-term visibility. No bots. No fake subscribers.</p>
+          <p>Whether you're just starting or already established, I give you hands-on management that fits where your channel is right now. So stop guessing and start growing. Let's talk.</p>
+          <p class="sig">Festus</p>
+        </div>
+        <div class="row"><a class="btn btn-l" href="#contact">Book a free audit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-g" href="https://x.com/AboluwodiP26691" target="_blank" rel="noopener">Follow me on X ↗</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:clamp(40px,6vw,80px)">
+    <div class="wrap">
+      <span class="kick">Approach</span><h2 class="h2">Built to adapt</h2>
+      <div class="duo">
+        <div class="card rv"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><h3>Tools</h3><p>I work with professional video editing and channel growth tools, and fit them around how you already work.</p></div>
+        <div class="card rv" style="--dl:.08s"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3>Niches</h3><p>Gaming, lifestyle, education, tech and more. Every niche gets a plan made for its audience.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <span class="kick">Why me</span><h2 class="h2">Why creators work with me</h2>
+      <div class="tri">
+        <div class="card rv"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Direct communication</h3><p>You always know where your project stands.</p></div>
+        <div class="card rv" style="--dl:.08s"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h3>One person, full ownership</h3><p>I handle both the strategy and the work. No hand-offs.</p></div>
+        <div class="card rv" style="--dl:.16s"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><h3>Platform-native thinking</h3><p>Plans built around how YouTube and Twitch actually reward creators.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div style="text-align:center"><span class="kick">FAQ</span><h2 class="h2">Questions creators ask</h2></div>
+      <div class="faq">
+        <details><summary>What services do you offer?</summary><p>Full YouTube and Twitch growth support: SEO, channel management, audits, video editing, monetization and Twitch branding.</p></details>
+        <details><summary>How long until I see results?</summary><p>Most clients see real movement within the first few weeks.</p></details>
+        <details><summary>How much does it cost?</summary><p>Every project is priced for your channel. Start with a free audit and you'll get a custom quote.</p></details>
+        <details><summary>Do you work with beginners or big channels?</summary><p>Both. The plan is built around the stage your channel is at right now.</p></details>
+        <details><summary>Do you use bots or fake views?</summary><p>No. All growth comes from real audiences and real engagement.</p></details>
+        <details><summary>How do we communicate?</summary><p>Regularly and directly. I usually reply within 1 hour.</p></details>
+        <details><summary>What's in the free audit?</summary><p>A full review of what's holding your channel back, and what to fix first.</p></details>
+        <details><summary>Do you need access to my channel?</summary><p>Some services do. Access is only used for your project and kept private.</p></details>
+        <details><summary>What if I'm not happy with the work?</summary><p>Work isn't marked complete, and funds aren't released, until you're satisfied.</p></details>
+        <details><summary>How do I get started?</summary><p>Book a free audit on the <a href="#contact" style="color:var(--acc-text);font-weight:700">Contact page</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta rv">
+    <h2>Let's talk about your channel.</h2>
+    <div class="row"><a class="btn btn-l" href="#contact">Book a free audit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </section>
+</div>
+
+<!-- ======================= CONTACT ======================= -->
+<div class="view" data-view="contact" hidden>
+  <section class="ph" style="padding-bottom:0">
+    <div class="wrap ct">
+      <div>
+        <span class="kick">Contact</span>
+        <h1>Let's grow your channel.</h1>
+        <p class="lead">Tell me a bit about your channel and what you're looking for. I reply within 1 to 2 hours.</p>
+        <div class="reach">
+          <a class="rc" href="https://wa.me/2347088361880" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span><span><small>WhatsApp</small><b>Message me</b></span></a>
+          <a class="rc" href="https://x.com/AboluwodiP26691" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg></span><span><small>X (Twitter)</small><b>@AboluwodiP26691</b></span></a>
+          <div class="rc"><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4.5A18 18 0 0 0 15.6 3l-.6 1.2a16 16 0 0 0-6 0L8.4 3A18 18 0 0 0 4 4.5C1.3 8.6.6 12.6 1 16.5A18 18 0 0 0 6.4 19l1.2-1.9-1.9-.9.5-.4a12.7 12.7 0 0 0 11.6 0l.5.4-1.9.9 1.2 1.9a18 18 0 0 0 5.4-2.5c.5-4.6-.8-8.5-3-12zM8.7 14.2c-1 0-1.9-1-1.9-2.1S7.6 10 8.7 10s1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg></span><span><small>Discord</small><b>georage100</b></span><button class="cp" data-copy="georage100">Copy username</button></div>
+          <a class="rc" href="https://kwork.com/user/georage100" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span><small>Kwork</small><b>georage100</b></span></a>
+        </div>
+      </div>
+      <form id="form" novalidate>
+        <h3>Get your free audit</h3>
+        <div class="f2">
+          <label>Name<input id="fn" autocomplete="name" placeholder="Your name"></label>
+          <label>Email<input id="fe" type="email" autocomplete="email" placeholder="you@email.com"></label>
+        </div>
+        <label>Channel link<input id="fl" placeholder="youtube.com/@you or twitch.tv/you"></label>
+        <div><p style="font-size:13.5px;font-weight:700;color:var(--soft);margin-bottom:8px">What do you need help with?</p><div class="chips" id="chips"></div></div>
+        <label>Message (optional)<textarea id="fm" placeholder="Your goals, where you're stuck, anything that helps"></textarea></label>
+        <button class="btn btn-l" type="submit">Send on WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="msg" id="fmsg" hidden></p>
+      </form>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#home"><i>F</i>Festus</a><p>YouTube and Twitch growth, channel branding, management, editing and monetization for creators who mean business.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Let's connect</h4><ul>
+        <li><a href="https://x.com/AboluwodiP26691" target="_blank" rel="noopener">X (Twitter)</a></li>
+        <li><span>Discord: georage100</span></li>
+        <li><a href="https://kwork.com/user/georage100" target="_blank" rel="noopener">Kwork</a></li>
+        <li><a href="https://wa.me/2347088361880" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul></div>
+    </div>
+    <div class="word" aria-hidden="true">FESTUS</div>
+    <div class="legal"><span>© 2026 Festus. All rights reserved.</span><span>Real growth. No bots.</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/2347088361880" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z"/></svg><span>Chat with Festus</span></a>
+<div class="lb" id="lb" hidden><img alt=""></div>
+
+<script>
+{
+const A='assets/';
+const WA='2347088361880';
+const root=document.documentElement;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+/* Theme */
+let theme='dark';try{theme=localStorage.getItem('fx2-theme')||'dark';}catch(e){}
+const setTheme=t=>{root.setAttribute('data-theme',t);try{localStorage.setItem('fx2-theme',t);}catch(e){}};
+setTheme(theme);
+document.getElementById('themeBtn').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';setTheme(theme);});
+
+/* Mobile sheet */
+const sheet=document.getElementById('sheet'),burger=document.getElementById('burger');
+const closeSheet=()=>{sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');burger.setAttribute('aria-expanded','false');};
+burger.addEventListener('click',()=>{sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');burger.setAttribute('aria-expanded','true');});
+sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('a'))closeSheet();});
+
+/* Data */
+const IC={
+  seo:'<path d="m21 21-4.3-4.3"/><circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6"/>',
+  mgmt:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+  edit:'<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3"/>',
+  twitch:'<path d="M4 3h17v11l-5 5h-4l-3 3v-3H4z"/><path d="M11 8v4M16 8v4"/>',
+  money:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/>'
+};
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg>';
+const SVC=[
+  {id:'seo-promotion',ic:'seo',t:'YouTube SEO & Promotion',s:'Keyword strategy, metadata and promotion that get the right people watching.',
+   sum:'I optimize your titles, descriptions, tags and thumbnails, then promote your videos to the people most likely to watch.',
+   inc:['Keyword and competitor research','Title, description and tag optimization','Thumbnail and click-through rate testing','Cross-platform promotion plan'],flow:['Research & audit','Optimize & test','Promote & deliver']},
+  {id:'channel-management',ic:'mgmt',t:'Channel Management & Audit',s:'A full audit of what is working, what is not, and hands-on management going forward.',
+   sum:'A full check of your channel, followed by ongoing management of uploads, community and strategy.',
+   inc:['Full analytics and content audit','Upload and publishing schedule','Community and comment management','Monthly performance reports'],flow:['Full audit','Set the system','Manage & report']},
+  {id:'video-editing',ic:'edit',t:'YouTube Video Editing',s:'Edits built to hold attention and keep watch time climbing.',
+   sum:'I turn raw footage into videos with pacing and sound made to keep people watching.',
+   inc:['Full edit: pacing, cuts and transitions','Captions and motion graphics','Sound design and color correction','Retention-focused pacing'],flow:['Review the footage','Edit & polish','Deliver & refine']},
+  {id:'twitch-promotion',ic:'twitch',t:'Twitch Promotion & Branding',s:'Stream branding and promotion that builds a real audience, not just viewers.',
+   sum:'A stream identity people remember, plus promotion that turns one-time viewers into regulars.',
+   inc:['Stream branding: overlays and panels','Cross-platform promotion','Audience growth strategy','Community-building support'],flow:['Brand the stream','Promote across platforms','Build the community']},
+  {id:'monetization',ic:'money',t:'YouTube Monetization',s:'Getting channels eligible, approved and earning, the right way.',
+   sum:'I get your channel ready for the YouTube Partner Program and set up more ways to earn.',
+   inc:['YPP eligibility and application support','Ad revenue optimization','Memberships and channel funding setup','Sponsorship readiness and a media kit'],flow:['Check eligibility','Apply & optimize','Expand revenue']}
+];
+
+/* Marquee */
+const TICK=['YouTube Growth','Twitch Growth','TikTok Growth','Social Media Marketing','Channel Management','Video Editing','Digital Marketing'];
+const mqh=TICK.map(t=>'<span>'+t+'</span>').join('');
+document.getElementById('mq').innerHTML=mqh+mqh;
+
+/* Rotating word */
+const WORDS=['revenue.','subscribers.','real fans.','a career.'];
+const rot=document.getElementById('rot');let wi=0;
+if(!RM)setInterval(()=>{wi=(wi+1)%WORDS.length;rot.innerHTML='<span>'+WORDS[wi]+'</span>';},2600);
+
+/* Live counter (example card) */
+const live=document.getElementById('live');let lv=1284;
+if(!RM)setInterval(()=>{lv+=Math.round((Math.random()-.35)*9);live.textContent=lv.toLocaleString('en-US');},1800);
+
+/* Service switcher */
+const slist=document.getElementById('slist'),spin=document.getElementById('spin');
+slist.innerHTML=SVC.map((s,i)=>'<button class="sbtn" role="tab" id="tab-'+i+'" aria-controls="spin" aria-selected="false" data-i="'+i+'"><span class="no">0'+(i+1)+'</span><b>'+s.t+'</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="pb"></span></button>').join('');
+let si=0,stimer=null;const DUR=7000;
+function showSvc(i,user){
+  si=i;const s=SVC[i];
+  slist.querySelectorAll('.sbtn').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);const pb=b.querySelector('.pb');pb.style.animation='none';void pb.offsetWidth;pb.style.animation='';});
+  spin.setAttribute('aria-labelledby','tab-'+i);
+  spin.innerHTML='<div class="fade"><span class="ic">'+icon(s.ic)+'</span><h3>'+s.t+'</h3><p>'+s.sum+'</p><ul>'+s.inc.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="row" style="margin-top:26px"><a class="btn btn-l btn-sm" href="#'+s.id+'">Full details '+arrow+'</a><a class="btn btn-g btn-sm" href="#contact" style="color:#f4f5f7;border-color:rgba(255,255,255,.2)">Get started</a></div></div>';
+  clearTimeout(stimer);
+  if(!RM&&!user){stimer=setTimeout(()=>showSvc((si+1)%SVC.length),DUR);}
+  if(user){slist.querySelectorAll('.pb').forEach(p=>p.style.animation='none');}
+}
+slist.style.setProperty('--dur',DUR/1000+'s');
+slist.addEventListener('click',e=>{const b=e.target.closest('.sbtn');if(b)showSvc(+b.dataset.i,true);});
+slist.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const n=(si+(e.key==='ArrowDown'?1:SVC.length-1))%SVC.length;showSvc(n,true);document.getElementById('tab-'+n).focus();}});
+showSvc(0,false);
+
+/* Services page */
+document.getElementById('jump').innerHTML=SVC.map(s=>'<a href="#'+s.id+'">'+s.t+'</a>').join('');
+document.getElementById('svcFull').innerHTML=SVC.map((s,i)=>'<article class="svx" id="'+s.id+'"><div class="big">0'+(i+1)+'</div><div class="rv"><h2>'+s.t+'</h2><p class="sum">'+s.sum+'</p><div class="steps3">'+s.flow.map((f,j)=>'<span><i>'+(j+1)+'</i>'+f+'</span>').join('')+'</div><div class="row"><a class="btn btn-l btn-sm" href="#contact">Get started '+arrow+'</a><a class="btn btn-g btn-sm" href="#work">See the work</a></div></div><div class="incl rv" style="--dl:.1s"><h4>What\'s included</h4><ul>'+s.inc.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></article>').join('');
+
+/* Contact chips */
+document.getElementById('chips').innerHTML=SVC.map((s,i)=>'<label><input type="radio" name="need" value="'+s.t+'"'+(i===0?' checked':'')+'><span>'+s.t+'</span></label>').join('')+'<label><input type="radio" name="need" value="Not sure yet"><span>Not sure yet</span></label>';
+
+/* Logos */
+const LOGOS=['Meatrius','','ruhxflashttv','','WWE','TTV Lucid Dreams','RAZOR317','SassyGirl1715','','MoonWalkerJ5','','','Horror with Claws','Beats & Beyond','','Smokea7Leaf','Evelyn Esmeray','L Family Gaming Dad','',''];
+const lg=(n,i)=>'<div class="lg'+(n?'':' only')+'"><img src="'+A+'logo-'+String(i+1).padStart(2,'0')+'.webp" alt="'+esc(n||'Client channel')+'" loading="lazy" width="52" height="52">'+(n?'<span>'+esc(n)+'</span>':'')+'</div>';
+const r1=LOGOS.slice(0,10).map((n,i)=>lg(n,i)).join(''),r2=LOGOS.slice(10).map((n,i)=>lg(n,i+10)).join('');
+document.querySelectorAll('[data-logos]').forEach(el=>el.innerHTML='<div class="lr">'+r1+r1+'</div><div class="lr rev">'+r2+r2+'</div>');
+
+/* Cases */
+const CASES=[
+  {svc:'Channel Management & Audit',name:'SML Gaming',plat:'YouTube',url:'https://www.youtube.com/@realSMLgaming',d:'A full channel audit and ongoing management led to steadier uploads and a clearer content plan.',
+   k:[['+120%','Subscribers'],['+80%','Watch time']],imgs:[['case-channelmgmt-dashboard.webp','YouTube Studio dashboard showing 389,022 views in the last 28 days'],['case-channelmgmt-beforeafter.webp','Before and after: subscribers from 10.4K to 743K, lifetime views from 2.1M to 88.1M']],
+   cap:'Real client dashboard, plus a before and after view of subscriber and lifetime view growth under ongoing management.'},
+  {svc:'YouTube SEO & Promotion',name:'ShinChan Gaming',plat:'YouTube',url:'https://www.youtube.com/@shinchangaming9029',d:'A metadata and thumbnail overhaul drove a sharp rise in click-through rate.',
+   k:[['3.4x','CTR'],['+55%','Impressions']],imgs:[['case-seo-performance.webp','YouTube Studio panel showing a 4.9% click-through rate and a number 1 ranking by views']],
+   cap:'Real YouTube Studio data: this video ranked #1 by views with a 4.9% click-through rate.'},
+  {svc:'Twitch Promotion & Branding',name:'Chloe__IRL',plat:'Twitch',url:'https://www.twitch.tv/chloe__irl',d:'New stream branding and a promotion push grew average concurrent viewers.',
+   k:[['+90%','Avg viewers'],['+40%','Followers']],imgs:[['case-twitch-beforeafter.webp','Chloe__IRL Twitch followers growing from 2.5K to 30K to 74.2K'],['case-twitch-overlay-goosegamer.webp','Custom neon arcade stream overlay designed for Goose Gamer'],['case-twitch-banner-caliskatergirl.webp','Custom Twitch banner designed for CaliSkaterGirl']],
+   cap:'Real before and after Twitch growth, plus custom overlay and banner work for other streamers.'},
+  {svc:'YouTube Monetization',name:'L Family Gaming Dad',plat:'YouTube',url:'https://www.youtube.com/@lfamilygamingdad',d:'Guided through the Partner Program requirements to a first monetized month.',
+   k:[['45 days','To eligibility'],['+3','Revenue streams']],imgs:[['case-monetization-eligibility.webp','YouTube Studio monetization eligibility progress'],['case-monetization-accepted.webp','YouTube notification confirming Partner Program acceptance']],
+   cap:'The eligibility tracker, then the official YouTube Partner Program acceptance.'}
+];
+const pc=p=>p==='Twitch'?'#9b6bff':'#ff4545';
+document.getElementById('car').innerHTML=CASES.map(c=>'<a class="cc" href="#work"><div class="im"><img src="'+A+c.imgs[0][0]+'" alt="'+esc(c.imgs[0][1])+'" loading="lazy"></div><div class="bd"><span class="chip" style="--c:'+pc(c.plat)+'">'+c.plat+' · '+c.svc+'</span><h3>'+c.name+'</h3><div class="k">'+c.k.map(k=>'<div><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('')+'</div></div></a>').join('');
+document.getElementById('cases').innerHTML=CASES.map(c=>{
+  const g=c.imgs.length===1?'one':c.imgs.length===3?'three':'';
+  return '<article class="case"><div class="rv"><span class="chip" style="--c:'+pc(c.plat)+'">'+c.plat+'</span><p class="svc" style="margin-top:14px">'+c.svc+'</p><h2>'+c.name+'</h2><p class="d">'+c.d+'</p><div class="kpis">'+c.k.map(k=>'<div><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('')+'</div><div class="row"><a class="btn btn-g btn-sm" href="'+c.url+'" target="_blank" rel="noopener">Visit channel ↗</a></div></div>'+
+    '<div class="cmedia rv" style="--dl:.1s"><div class="gal '+g+'">'+c.imgs.map(m=>'<img src="'+A+m[0]+'" alt="'+esc(m[1])+'" loading="lazy">').join('')+'</div><p class="cap">'+c.cap+'</p></div></article>';
+}).join('');
+const CHATS=[
+  ['discord-forzahorizon.webp','YouTube promotion client','https://www.youtube.com/@ForzaHorizonGamerYT','ForzaHorizonGamerYT','client says he might make me his full-time promoter'],
+  ['discord-wizardofwonders.webp','Twitch growth client','https://www.twitch.tv/thewizardofwonders','thewizardofwonders','client became a Twitch Affiliate'],
+  ['discord-lfgdad.png','YouTube SEO & overall promotion','https://www.youtube.com/@lfamilygamingdad','L Family Gaming Dad','client shares best-ever stream analytics'],
+  ['discord-wickedgoth.png','YouTube promotion client','https://www.youtube.com/@WickedGoth_VT','WickedGoth_VT','YouTube promotion project confirmed']
+];
+document.getElementById('chats').innerHTML=CHATS.map(c=>'<figure class="chat rv"><img src="'+A+c[0]+'" alt="Discord conversation: '+esc(c[4])+'" loading="lazy"><figcaption><b>'+c[1]+'</b><a href="'+c[2]+'" target="_blank" rel="noopener">'+c[3]+' ↗</a></figcaption></figure>').join('');
+
+/* Carousel buttons */
+const car=document.getElementById('car');
+document.querySelectorAll('[data-car]').forEach(b=>b.addEventListener('click',()=>{const c=car.querySelector('.cc');car.scrollBy({left:(+b.dataset.car)*(c.offsetWidth+18),behavior:'smooth'});}));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const c=car.querySelector('.cc');car.scrollBy({left:(e.key==='ArrowRight'?1:-1)*(c.offsetWidth+18),behavior:'smooth'});}});
+
+/* Lightbox */
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.addEventListener('click',e=>{const im=e.target.closest('.gal img,.chat img');if(im){lbi.src=im.src;lbi.alt=im.alt;lb.hidden=false;}});
+lb.addEventListener('click',()=>{lb.hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){lb.hidden=true;closeSheet();}});
+
+/* Spotlight on tiles/cards */
+document.addEventListener('pointermove',e=>{const t=e.target.closest('.tile,.card');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px');});
+
+/* Count up */
+function countUp(el){
+  const end=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+  if(RM){el.textContent=pre+end.toFixed(dec)+suf;return;}
+  const t0=performance.now(),D=1400;
+  const step=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=pre+(end*e).toFixed(dec)+suf;if(p<1)requestAnimationFrame(step);};
+  requestAnimationFrame(step);
+}
+
+/* Reveal */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const t=en.target;t.classList.add('in');t.querySelectorAll('[data-count]').forEach(countUp);io.unobserve(t);}}),{threshold:.15}):null;
+function arm(){document.querySelectorAll('.view:not([hidden]) .rv:not(.in)').forEach(el=>{if(io)io.observe(el);else{el.classList.add('in');}});}
+
+/* Scroll effects */
+const nav=document.getElementById('nav'),prog=document.getElementById('prog'),proc=document.getElementById('proc'),band=document.getElementById('streamBand');
+function onScroll(){
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform='scaleX('+(h>0?y/h:0)+')';
+  nav.classList.toggle('scrolled',y>20);
+  if(!proc.closest('[hidden]')){
+    const r=proc.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.75-r.top)/(r.height+innerHeight*.2)));
+    proc.style.setProperty('--p',p.toFixed(3));
+    proc.querySelectorAll('.ps').forEach((s,i,a)=>s.classList.toggle('lit',p>=i/(a.length-1)-.02));
+    if(!RM){const br=band.getBoundingClientRect(),v=band.querySelector('video');v.style.transform='translateY('+(br.top*-.08).toFixed(1)+'px)';}
+  }
+}
+addEventListener('scroll',onScroll,{passive:true});
+
+/* Videos: play only when visible */
+const vio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting&&!RM){const p=v.play();if(p)p.catch(()=>{});}else v.pause();}),{threshold:.05}):null;
+document.querySelectorAll('video').forEach(v=>{v.muted=true;if(vio)vio.observe(v);});
+
+/* Router */
+const SVCIDS=SVC.map(s=>s.id),views=document.querySelectorAll('.view');
+const TITLES={home:'Festus · YouTube & Twitch Growth',services:'Services · Festus',work:'Work · Festus',about:'About · Festus',contact:'Contact · Festus'};
+function route(){
+  let h=(location.hash||'#home').slice(1),page=h,anchor=null;
+  if(h==='portfolio')page='work';
+  if(SVCIDS.includes(h)){page='services';anchor=h;}
+  if(!TITLES[page])page='home';
+  views.forEach(v=>v.hidden=v.dataset.view!==page);
+  document.querySelectorAll('[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===page));
+  document.title=TITLES[page];closeSheet();
+  if(anchor)requestAnimationFrame(()=>document.getElementById(anchor).scrollIntoView());else scrollTo({top:0,behavior:'instant'});
+  arm();onScroll();
+  document.querySelectorAll('.view:not([hidden]) video').forEach(v=>{const p=v.play();if(p)p.catch(()=>{});});
+}
+addEventListener('hashchange',route);route();
+
+/* Copy */
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',()=>{
+  const t=b.dataset.copy,o=b.textContent;
+  try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied!';setTimeout(()=>b.textContent=o,1500);},()=>{b.textContent=t;});}catch(e){b.textContent=t;}
+}));
+
+/* Form → WhatsApp */
+const form=document.getElementById('form'),fmsg=document.getElementById('fmsg');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const n=v('fn'),em=v('fe'),l=v('fl'),m=v('fm'),need=(form.querySelector('input[name=need]:checked')||{}).value||'Not sure yet';
+  fmsg.hidden=false;
+  if(!n||!em||!l){fmsg.className='msg err';fmsg.textContent='Please add your name, email and channel link.';return;}
+  const text='Hi Festus, I want a free channel audit.\n\nName: '+n+'\nEmail: '+em+'\nChannel: '+l+'\nNeed help with: '+need+(m?'\n\n'+m:'');
+  const url='https://wa.me/'+WA+'?text='+encodeURIComponent(text);
+  fmsg.className='msg';
+  fmsg.innerHTML='Thanks '+esc(n)+'! Your message is ready. <a href="'+url+'" target="_blank" rel="noopener">Tap here if WhatsApp didn\'t open</a>.';
+  window.open(url,'_blank','noopener');
+});
+}
+</script>
+</body>
+</html>

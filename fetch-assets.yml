@@ -1,0 +1,40 @@
+name: Add site images and videos
+on:
+  push:
+    paths: ['.github/workflows/fetch-assets.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download images and videos
+        run: |
+          set -e
+          mkdir -p assets
+          B="https://peteraboluwodi.github.io/peter-aboluwodi-website/images"
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          get() { curl -fsSL --retry 3 -A "$UA" "$1" -o "assets/$2"; echo "ok $2 $(stat -c%s assets/$2)"; }
+          for i in $(seq -w 1 20); do get "$B/logos/logo-$i.webp" "logo-$i.webp"; done
+          for f in case-channelmgmt-beforeafter case-channelmgmt-dashboard case-monetization-accepted case-monetization-eligibility case-seo-performance case-twitch-banner-caliskatergirl case-twitch-beforeafter case-twitch-overlay-goosegamer; do get "$B/case-studies/$f.webp" "$f.webp"; done
+          get "$B/discord/discord-forzahorizon.webp" "discord-forzahorizon.webp"
+          get "$B/discord/discord-wizardofwonders.webp" "discord-wizardofwonders.webp"
+          get "$B/discord/discord-LFG%20Dad.png.png" "discord-lfgdad.png"
+          get "$B/discord/discord-wickedgoth.png.png" "discord-wickedgoth.png"
+          get "$B/testimonial-moonwalkerj5.jpg" "testimonial-moonwalkerj5.jpg"
+          get "$B/testimonial-lfamilygamingdad.png" "testimonial-lfamilygamingdad.png"
+          get "$B/peter-aboluwodi.webp" "festus.webp"
+          get "https://videos.pexels.com/video-files/8128277/8128277-hd_1280_720_25fps.mp4" "hero.mp4"
+          get "https://videos.pexels.com/video-files/30470986/13057095_960_540_24fps.mp4" "setup.mp4"
+          get "https://videos.pexels.com/video-files/5092427/5092427-sd_960_540_30fps.mp4" "editing.mp4"
+          ls -la assets
+      - name: Save to the repo
+        run: |
+          git config user.name "festus000"
+          git config user.email "festus000@users.noreply.github.com"
+          git rm -q .github/workflows/fetch-assets.yml
+          git add assets
+          git commit -m "Add site images and videos"
+          git push
