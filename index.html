@@ -123,7 +123,7 @@ button{font:inherit;color:inherit}
 .float{position:absolute;right:clamp(20px,4vw,60px);z-index:1;padding:16px 18px;border-radius:20px;background:rgba(14,16,22,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);color:#f4f5f7;box-shadow:0 20px 50px -20px rgba(0,0,0,.8);animation:bob 6s ease-in-out infinite}
 .float small{display:block;font-size:11.5px;color:rgba(244,245,247,.6);font-weight:600}
 .f1{top:16%;width:250px}
-.f2{top:44%;right:clamp(120px,14vw,220px);animation-delay:-2s;width:220px}
+.f2{top:44%;right:clamp(120px,14vw,220px);animation-delay:-2s;min-width:230px;white-space:nowrap}
 .f3{top:70%;animation-delay:-4s}
 .f1 .big{font:700 30px var(--d);display:flex;align-items:baseline;gap:8px}
 .f1 .big i{font:700 12px var(--b);font-style:normal;color:var(--lime)}
@@ -835,7 +835,7 @@ document.getElementById('chips').innerHTML=SVC.map((s,i)=>'<label><input type="r
 
 /* Logos */
 const LOGOS=['Meatrius','','ruhxflashttv','','WWE','TTV Lucid Dreams','RAZOR317','SassyGirl1715','','MoonWalkerJ5','','','Horror with Claws','Beats & Beyond','','Smokea7Leaf','Evelyn Esmeray','L Family Gaming Dad','',''];
-const lg=(n,i)=>'<div class="lg'+(n?'':' only')+'"><img src="'+A+'logo-'+String(i+1).padStart(2,'0')+'.webp" alt="'+esc(n||'Client channel')+'" loading="lazy" width="52" height="52">'+(n?'<span>'+esc(n)+'</span>':'')+'</div>';
+const lg=(n,i)=>'<div class="lg'+(n?'':' only')+'"><img src="'+A+'logo-'+String(i+1).padStart(2,'0')+'.webp" alt="'+esc(n||'Client channel')+'" width="52" height="52">'+(n?'<span>'+esc(n)+'</span>':'')+'</div>';
 const r1=LOGOS.slice(0,10).map((n,i)=>lg(n,i)).join(''),r2=LOGOS.slice(10).map((n,i)=>lg(n,i+10)).join('');
 document.querySelectorAll('[data-logos]').forEach(el=>el.innerHTML='<div class="lr">'+r1+r1+'</div><div class="lr rev">'+r2+r2+'</div>');
 
